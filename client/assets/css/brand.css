@@ -1527,7 +1527,224 @@ html body .navbar .nav-inner { min-height: 56px; align-items: center; }
 
 /* hero aligned with the navbar width on large screens */
 @media (min-width: 961px) {
-  html body .hero { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .hero,
+  html body .about { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+}
+
+/* Navbar on large screens: bigger logo, links and buttons. --nav-h is the navbar's height
+   (padding + .nav-inner min-height) and feeds the hero height below */
+@media (min-width: 1920px) {
+  :root { --nav-h: 96px; }
+  html body .navbar { padding: 16px 32px !important; border-radius: 20px !important; }
+  html body .navbar .nav-inner { min-height: 64px; }
+  html body .logo-img { height: 62px !important; }
+  html body .nav-links { gap: 60px !important; }
+  html body .nav-links a { font-size: 20px !important; }
+  html body .btn-lang { font-size: 19px !important; }
+  html body .btn-book { font-size: 19px !important; padding: 16px 42px !important; }
+}
+@media (min-width: 2400px) {
+  :root { --nav-h: 112px; }
+  html body .navbar { padding: 18px 40px !important; border-radius: 22px !important; }
+  html body .navbar .nav-inner { min-height: 76px; }
+  html body .logo-img { height: 72px !important; }
+  html body .nav-links { gap: 72px !important; }
+  html body .nav-links a { font-size: 23px !important; }
+  html body .btn-lang { font-size: 21px !important; }
+  html body .btn-book { font-size: 21px !important; padding: 19px 50px !important; }
+}
+
+/* Hero on large screens: fills the viewport below the navbar (20px + navbar + 20px + 14px frame above,
+   14px frame + 20px gap below), capped at a 1.8:1 frame (hero is 97vw minus 28px padding)
+   so tall screens don't over-crop the photo */
+@media (min-width: 1920px) {
+  html[lang] body .hero .hero-wrapper { min-height: max(820px, min(calc(100vh - var(--nav-h) - 88px), calc((97vw - 28px) / 1.8))) !important; }
+  /* taller than the photo's 2.4:1, so keep the doctor in frame when the sides crop
+     (the English hero mirrors .hero-slides, so the same value works for both) */
+  html[lang] body .hero .hero-wrapper img { object-position: 30% center !important; }
+}
+/* WhatsApp booking band on large screens: as wide as the hero, bigger type and fields */
+@media (min-width: 1920px) {
+  html body .wa-band { width: 97% !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .wa-band-inner { padding: 48px 52px 32px !important; }
+  html body .wa-band .hbf-title { font-size: 30px !important; }
+  html body .wa-band .wa-band-form { gap: 18px !important; grid-template-columns: 1fr 1fr 1fr auto !important; }
+  html body .wa-band .hbf-field { gap: 12px !important; }
+  html body .wa-band .hbf-field label { font-size: 20px !important; }
+  html body .wa-band .hbf-field input,
+  html body .wa-band .bs-native,
+  html body .wa-band .bs-trigger { height: 66px !important; font-size: 20px !important; padding-left: 18px !important; }
+  html body .wa-band .wa-band-form .hbf-submit { height: 66px !important; font-size: 22px !important; padding: 0 36px !important; width: auto !important; white-space: nowrap !important; }
+  html body .wa-band-foot { padding-top: 22px !important; }
+  html body .wa-band-foot .wa-hotline { font-size: 18px !important; }
+}
+@media (min-width: 2400px) {
+  html body .wa-band-inner { padding: 60px 64px 40px !important; }
+  html body .wa-band .hbf-title { font-size: 38px !important; }
+  html body .wa-band .wa-band-form { gap: 22px !important; }
+  html body .wa-band .hbf-field { gap: 14px !important; }
+  html body .wa-band .hbf-field label { font-size: 24px !important; }
+  html body .wa-band .hbf-field input,
+  html body .wa-band .bs-native,
+  html body .wa-band .bs-trigger { height: 78px !important; font-size: 24px !important; padding-left: 22px !important; }
+  html body .wa-band .wa-band-form .hbf-submit { height: 78px !important; font-size: 26px !important; padding: 0 46px !important; }
+  html body .wa-band-foot { padding-top: 26px !important; }
+  html body .wa-band-foot .wa-hotline { font-size: 21px !important; }
+}
+
+/* Achievements on large screens: same width and inner padding as the other sections (so the title
+   starts where theirs do), four slider cards per view, bigger type. The slider JS measures card widths. */
+@media (min-width: 1920px) {
+  html body .ba-section.ach-section { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .ba-section.ach-section > .container { max-width: none !important; width: 100% !important; padding: 0 92px !important; box-sizing: border-box !important; }
+  html[lang] body .ba-section.ach-section .ach-header,
+  html[lang] body .ba-section.ach-section .ach-body { padding-left: 0 !important; padding-right: 0 !important; }
+  html body .ba-section.ach-section .ba-eyebrow { font-size: 16px !important; }
+  html body .ba-section.ach-section .ba-title { font-size: 60px !important; }
+  html body .ba-section.ach-section .ach-body .ach-grid { gap: 20px !important; }
+  html body .ba-section.ach-section .ach-card,
+  html body .ba-section.ach-section .ach-card:nth-child(odd),
+  html body .ba-section.ach-section .ach-card:nth-child(even) { flex: 0 0 calc((100% - 60px) / 4) !important; padding: 24px 24px 22px !important; min-height: 240px !important; }
+  html body .ba-section.ach-section .ach-icon { width: 38px !important; height: 38px !important; }
+  html body .ba-section.ach-section .ach-icon svg { width: 20px !important; height: 20px !important; }
+  html body .ba-section.ach-section .ach-card-title { font-size: 20px !important; }
+  html body .ba-section.ach-section .ach-card-text { font-size: 17px !important; }
+  html body .ba-section.ach-section .ach-countries li { font-size: 14px !important; padding: 3px 10px !important; }
+  html body .ba-section.ach-section .ach-arrow { width: 48px !important; height: 48px !important; }
+  html body .ba-section.ach-section .ach-cta-btn { font-size: 20px !important; padding: 18px 34px !important; }
+  html body .ba-section.ach-section .ach-cta-or { font-size: 19px !important; }
+}
+@media (min-width: 2400px) {
+  html body .ba-section.ach-section .ba-eyebrow { font-size: 19px !important; }
+  html body .ba-section.ach-section .ba-title { font-size: 72px !important; }
+  html body .ba-section.ach-section .ach-body .ach-grid { gap: 24px !important; }
+  html body .ba-section.ach-section .ach-card,
+  html body .ba-section.ach-section .ach-card:nth-child(odd),
+  html body .ba-section.ach-section .ach-card:nth-child(even) { flex-basis: calc((100% - 72px) / 4) !important; padding: 30px 30px 28px !important; min-height: 280px !important; }
+  html body .ba-section.ach-section .ach-icon { width: 44px !important; height: 44px !important; }
+  html body .ba-section.ach-section .ach-icon svg { width: 22px !important; height: 22px !important; }
+  html body .ba-section.ach-section .ach-card-title { font-size: 24px !important; }
+  html body .ba-section.ach-section .ach-card-text { font-size: 20px !important; }
+  html body .ba-section.ach-section .ach-countries li { font-size: 16px !important; padding: 4px 12px !important; }
+  html body .ba-section.ach-section .ach-arrow { width: 56px !important; height: 56px !important; }
+  html body .ba-section.ach-section .ach-dot { width: 10px !important; height: 10px !important; }
+  html body .ba-section.ach-section .ach-dot.active { width: 32px !important; }
+  html body .ba-section.ach-section .ach-cta-btn { font-size: 23px !important; padding: 22px 42px !important; }
+  html body .ba-section.ach-section .ach-cta-or { font-size: 22px !important; }
+}
+
+/* Videos on large screens: same width and inner padding as the other sections (title lines up with
+   theirs), the four reels fill the row, bigger type and play button */
+@media (min-width: 1920px) {
+  html body .dv-section { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .dv-section .dv-head,
+  html body .dv-section .dv-grid { max-width: none !important; width: 100% !important; padding-left: 92px !important; padding-right: 92px !important; box-sizing: border-box !important; }
+  html body .dv-section .dv-grid { gap: 24px !important; }
+  html body #videos.dv-section .tst-eyebrow { font-size: 16px !important; }
+  html body #videos.dv-section .tst-title { font-size: 60px !important; }
+  html body #videos.dv-section .tst-subtitle { font-size: 22px !important; max-width: 720px !important; }
+  html body .dv-section .dv-play { width: 84px !important; height: 84px !important; grid-template-columns: 84px !important; }
+  html body .dv-section .dv-cap { left: 24px !important; right: 24px !important; bottom: 24px !important; }
+  html body .dv-section .dv-cap-txt { font-size: 20px !important; }
+}
+@media (min-width: 2400px) {
+  html body .dv-section .dv-grid { gap: 28px !important; }
+  html body #videos.dv-section .tst-eyebrow { font-size: 19px !important; }
+  html body #videos.dv-section .tst-title { font-size: 72px !important; }
+  html body #videos.dv-section .tst-subtitle { font-size: 26px !important; max-width: 860px !important; }
+  html body .dv-section .dv-play { width: 100px !important; height: 100px !important; grid-template-columns: 100px !important; }
+  html body .dv-section .dv-cap { left: 30px !important; right: 30px !important; bottom: 30px !important; }
+  html body .dv-section .dv-cap-txt { font-size: 24px !important; }
+}
+
+/* Patient reviews on large screens: same width and 92px inner inset as the other sections, so the
+   heading and the reviews box line up with their titles; heading sized like the videos section */
+@media (min-width: 1920px) {
+  html body #testimonials.tst-section { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body #testimonials.tst-section > .container { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 92px !important; box-sizing: border-box !important; }
+  html[lang] body #testimonials.tst-section .tst-header { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #testimonials.tst-section .tst-track-wrap { margin-left: 92px !important; margin-right: 92px !important; }
+  html body #testimonials.tst-section .tst-eyebrow { font-size: 16px !important; }
+  html body #testimonials.tst-section .tst-title { font-size: 60px !important; }
+  html body #testimonials.tst-section .tst-subtitle { font-size: 22px !important; max-width: 720px !important; }
+}
+@media (min-width: 2400px) {
+  html body #testimonials.tst-section .tst-eyebrow { font-size: 19px !important; }
+  html body #testimonials.tst-section .tst-title { font-size: 72px !important; }
+  html body #testimonials.tst-section .tst-subtitle { font-size: 26px !important; max-width: 860px !important; }
+}
+
+/* Footer on large screens: same width and 92px inner inset as the sections above (hotline starts and
+   social icons end on the section title lines), locations centred between them, bigger type and icons */
+@media (min-width: 1920px) {
+  html body #contact.site-footer { width: 97% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body #contact.site-footer .ogf-inner { max-width: none !important; width: 100% !important; padding: 0 92px !important; box-sizing: border-box !important; }
+  html body #contact.site-footer .ogf-top { grid-template-columns: 1fr auto 1fr !important; }
+  html body #contact.site-footer .ogf-locs { justify-self: center !important; }
+  html body #contact.site-footer .ogf-social { justify-self: end !important; }
+  html body #contact.site-footer .ogf-label { font-size: 20px !important; }
+  html body #contact.site-footer .ogf-number { font-size: 110px !important; }
+  html body #contact.site-footer .ogf-mail { font-size: 20px !important; }
+  html body #contact.site-footer .ogf-mail svg { width: 21px !important; height: 21px !important; }
+  html body #contact.site-footer .ogf-wa { font-size: 22px !important; padding: 17px 36px !important; }
+  html body #contact.site-footer .ogf-social-title { font-size: 23px !important; }
+  html body #contact.site-footer .ogf-loc-list li { font-size: 21px !important; }
+  html body #contact.site-footer .ogf-loc-list li svg { width: 21px !important; height: 21px !important; }
+  html body #contact.site-footer .ogf-social-list { gap: 12px !important; grid-template-columns: repeat(4, 70px) !important; justify-content: end !important; }
+  html body #contact.site-footer .ogf-social-btn { width: 70px !important; height: 70px !important; }
+  html body #contact.site-footer .ogf-social-btn svg { width: 26px !important; height: 26px !important; }
+  html body #contact.site-footer .ogf-tagline { font-size: 28px !important; }
+  html body #contact.site-footer .ogf-tagline svg { width: 40px !important; height: 40px !important; }
+  html body #contact.site-footer .ogf-bottom p { font-size: 18px !important; }
+}
+@media (min-width: 2400px) {
+  html body #contact.site-footer .ogf-label { font-size: 24px !important; }
+  html body #contact.site-footer .ogf-number { font-size: 130px !important; }
+  html body #contact.site-footer .ogf-mail { font-size: 23px !important; }
+  html body #contact.site-footer .ogf-mail svg { width: 24px !important; height: 24px !important; }
+  html body #contact.site-footer .ogf-wa { font-size: 25px !important; padding: 20px 42px !important; }
+  html body #contact.site-footer .ogf-social-title { font-size: 27px !important; }
+  html body #contact.site-footer .ogf-loc-list li { font-size: 24px !important; }
+  html body #contact.site-footer .ogf-loc-list li svg { width: 24px !important; height: 24px !important; }
+  html body #contact.site-footer .ogf-social-list { gap: 14px !important; grid-template-columns: repeat(4, 80px) !important; }
+  html body #contact.site-footer .ogf-social-btn { width: 80px !important; height: 80px !important; }
+  html body #contact.site-footer .ogf-social-btn svg { width: 30px !important; height: 30px !important; }
+  html body #contact.site-footer .ogf-tagline { font-size: 32px !important; }
+  html body #contact.site-footer .ogf-tagline svg { width: 46px !important; height: 46px !important; }
+  html body #contact.site-footer .ogf-bottom p { font-size: 20px !important; }
+}
+
+/* About on large screens: card as wide as the hero; the photo + text row and its type
+   grow in two steps (Arabic row is .about-m-cols, English row is .about-en-row) */
+@media (min-width: 1920px) {
+  html body .about .container { max-width: none !important; }
+  html body .about-m-cols { max-width: 1640px !important; grid-template-columns: 1.25fr 1fr !important; margin-left: auto !important; margin-right: auto !important; }
+  html[lang] body .about-m-bottom.about-en-row { max-width: 1640px !important; grid-template-columns: 1fr 1.25fr !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .about-v2-lead { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; font-size: 1.6rem !important; }
+  html body .about-m-eyebrow { font-size: 18px !important; gap: 12px !important; margin-bottom: 18px !important; }
+  html body .about-m-eyebrow::before { width: 36px !important; height: 2px !important; }
+  html body .about-m-name { font-size: 4rem !important; margin-bottom: 14px !important; }
+  html body .about-m-role { font-size: 1.4rem !important; }
+  html body .about-v2-label { font-size: 1.5rem !important; }
+  html body .about-v2-specs { gap: 14px !important; }
+  html body .about-v2-specs li { font-size: 1.45rem !important; padding: 20px 24px !important; }
+  html body .about-v2-specs li::before { width: 10px !important; height: 10px !important; }
+  html body .about-m-cta { font-size: 1.5rem !important; }
+}
+@media (min-width: 2400px) {
+  html body .about-m-cols,
+  html[lang] body .about-m-bottom.about-en-row { max-width: 2200px !important; }
+  html body .about-info { padding: 64px 72px !important; gap: 28px !important; }
+  html body .about-m-eyebrow { font-size: 22px !important; gap: 14px !important; margin-bottom: 26px !important; }
+  html body .about-m-eyebrow::before { width: 44px !important; height: 2px !important; }
+  html body .about-m-name { font-size: 5rem !important; margin-bottom: 20px !important; }
+  html body .about-m-role { font-size: 1.75rem !important; }
+  html body .about-v2-lead { font-size: 2.1rem !important; }
+  html body .about-v2-label { font-size: 2.1rem !important; }
+  html body .about-v2-specs { gap: 20px !important; }
+  html body .about-v2-specs li { font-size: 1.85rem !important; padding: 26px 30px !important; gap: 14px !important; }
+  html body .about-v2-specs li::before { width: 12px !important; height: 12px !important; }
+  html body .about-m-cta { font-size: 1.85rem !important; padding: 24px 64px !important; }
 }
 /* tablets: name line larger than the first line */
 @media (min-width: 768px) and (max-width: 960px) {
@@ -2536,3 +2753,47 @@ html[lang="ar"] body #contact .ogf-follow-title {
 /* ── Hero line 1 ("Complete Men's Health Expertise"): slightly smaller on phones (Oct 5 2026) ── */
 @media (max-width: 767px) { html[lang] body .hero-line-1 { font-size: 21px !important; } }
 @media (max-width: 400px) { html[lang] body .hero-line-1 { font-size: 19px !important; } }
+
+/* Uniform 4rem gap between page sections, at every screen size. Each top-level section drops its
+   top margin and carries the 4rem below it; the hero keeps its top margin (gap under the navbar). */
+html[lang] body > section[class]:not(.hero) { margin-top: 0 !important; }
+html[lang] body > section[class] { margin-bottom: 4rem !important; }
+html[lang] body > footer[class] { margin-top: 0 !important; }
+
+/* Video cards on phones: narrower reels (two in view plus the edge of the next) and a smaller play button */
+@media (max-width: 767px) {
+  html body .dv-section .dv-card { flex: 0 0 46% !important; }
+  html body .dv-section .dv-play { width: 44px !important; height: 44px !important; grid-template-columns: 44px !important; }
+}
+
+/* Achievement cards on phones: the whole card, text included, 12% smaller */
+@media (max-width: 767px) {
+  html body .ba-section.ach-section .ach-card { zoom: 0.88; }
+}
+
+/* Hero headline on phones: less space above the "with / مع" line */
+@media (max-width: 767px) {
+  html[lang] body .hero-title .hero-line-1 { margin-bottom: 18px !important; }
+}
+
+/* Arabic hero on phones: style.css mirrors .hero-slides at <=529px, which puts the doctor on the
+   right under the Arabic headline; keep the photo unmirrored so he stays on the left */
+@media (max-width: 529px) {
+  html[lang="ar"] body .hero-slides { transform: none !important; }
+  /* push the doctor further toward the photo's edge (part of him leaves the frame) so the
+     headline sits on the background, not on his body; English mirrors .hero-slides, so the
+     same value moves him the other way there */
+  html body .hero-slides .hero-slide,
+  html body .hero-slides .hero-person { object-position: 46% center !important; }
+}
+
+/* Videos on tablets (768-1100px): the four reels side by side instead of a 2x2 grid */
+@media (min-width: 768px) and (max-width: 1100px) {
+  html body .dv-section .dv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; max-width: none !important; gap: 14px !important; }
+}
+
+/* Tablets and laptops (768-1439px): render the whole page 20% smaller, like an 80% browser zoom.
+   Media queries still see the real viewport width, so the existing breakpoints are unchanged. */
+@media (min-width: 768px) and (max-width: 1439px) {
+  body { zoom: 0.8; }
+}
