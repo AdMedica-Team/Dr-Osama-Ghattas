@@ -176,6 +176,8 @@ function vitePluginCopyPlainScripts(): Plugin {
     apply: "build",
     writeBundle(options) {
       fs.cpSync(path.resolve(PROJECT_ROOT, "client/assets/js"), path.join(options.dir!, "assets/js"), { recursive: true });
+      // The hero welcome clip is loaded from JS (data-audio), so Vite does not see it either.
+      fs.cpSync(path.resolve(PROJECT_ROOT, "client/assets/audio"), path.join(options.dir!, "assets/audio"), { recursive: true });
     },
   };
 }
@@ -199,8 +201,19 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: path.resolve(import.meta.dirname, "client/index.html"),
-        arabic: path.resolve(import.meta.dirname, "client/index-ar.html"),
+        // one entry per page that scripts/build_pages.py writes
+        "index": path.resolve(import.meta.dirname, "client/index.html"),
+        "index-ar": path.resolve(import.meta.dirname, "client/index-ar.html"),
+        "ecosystem": path.resolve(import.meta.dirname, "client/ecosystem.html"),
+        "ecosystem-ar": path.resolve(import.meta.dirname, "client/ecosystem-ar.html"),
+        "services": path.resolve(import.meta.dirname, "client/services.html"),
+        "services-ar": path.resolve(import.meta.dirname, "client/services-ar.html"),
+        "doctors": path.resolve(import.meta.dirname, "client/doctors.html"),
+        "doctors-ar": path.resolve(import.meta.dirname, "client/doctors-ar.html"),
+        "consultation": path.resolve(import.meta.dirname, "client/consultation.html"),
+        "consultation-ar": path.resolve(import.meta.dirname, "client/consultation-ar.html"),
+        "dzac": path.resolve(import.meta.dirname, "client/dzac.html"),
+        "dzac-ar": path.resolve(import.meta.dirname, "client/dzac-ar.html"),
       },
     },
   },

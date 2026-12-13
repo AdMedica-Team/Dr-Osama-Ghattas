@@ -35,6 +35,7 @@
     var track = sec && sec.querySelector('.ach-grid');
     var ctrl  = sec && sec.querySelector('.ach-slider-ctrl');
     if (!track || !ctrl) return;
+    if (sec.classList.contains('ach2')) return;   /* coverflow (achievements.js) drives this one */
     var cards = Array.prototype.slice.call(track.querySelectorAll('.ach-card'));
     var dotsWrap = ctrl.querySelector('.ach-dots');
     var prev = ctrl.querySelector('.ach-prev'), next = ctrl.querySelector('.ach-next');
@@ -129,7 +130,7 @@
       // YouTube refuses embeds without a referrer (Error 153) — e.g. when the page
       // is opened straight from disk (file://). Open the video on YouTube instead.
       if (location.protocol === 'file:') {
-        window.open('https://www.youtube.com/shorts/' + btn.getAttribute('data-yt'), '_blank', 'noopener');
+        window.open('https://www.youtube.com/watch?v=' + btn.getAttribute('data-yt'), '_blank', 'noopener');
         return;
       }
       stop();
@@ -284,4 +285,117 @@
     requestAnimationFrame(step);
   }, { threshold: 0.3 });
   io.observe(foot);
+})();
+
+/* ── About: Dr. Osama's welcome clip, on the spinning play badge over his photo.
+      It plays by itself once per page load, as soon as the About section reaches
+      the screen. Browsers block sound until the visitor has
+      clicked/tapped/pressed a key on the page; then it starts on the visitor's
+      first tap anywhere, as long as the About section is still on screen.
+      The badge plays/pauses it at any time. ── */
+(function () {
+  var btn = document.querySelector('.voice-btn[data-audio][data-autoplay]');
+  if (!btn || !('IntersectionObserver' in window)) return;
+  var audio = new Audio(btn.getAttribute('data-audio'));
+  audio.preload = 'auto';
+  // Watch the section's top edge entering the screen (not a share of it: the
+  // section is taller than a phone screen; and not the heading: its entrance
+  // animation keeps it hidden and shifted until it is revealed).
+  var section = btn.closest('section') || btn;
+  var reached = false, inSection = false, done = false;
+  var GESTURES = ['pointerdown', 'keydown', 'touchend'];
+  function set(on) { btn.classList.toggle('is-playing', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  audio.addEventListener('play', function () {
+    done = true; set(true);
+    GESTURES.forEach(function (t) { document.removeEventListener(t, onGesture, true); });
+  });
+  audio.addEventListener('pause', function () { set(false); });
+  audio.addEventListener('ended', function () { set(false); });
+  btn.addEventListener('click', function () {
+    if (audio.paused) { done = true; audio.currentTime = audio.ended ? 0 : audio.currentTime; audio.play(); }
+    else audio.pause();
+  });
+  function play() {
+    if (done) return;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});   // blocked: wait for the first tap
+  }
+  function onGesture() { if (reached && inSection) play(); }
+  GESTURES.forEach(function (t) { document.addEventListener(t, onGesture, true); });
+  new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting && !reached) { reached = true; play(); }
+  }, { threshold: 0, rootMargin: '0px 0px -30% 0px' }).observe(section);
+  new IntersectionObserver(function (entries) {
+    inSection = entries[0].isIntersecting;
+  }, { threshold: 0 }).observe(section);
+})();
+
+/* ── About: rotate the front portrait between matching cut-out photos ── */
+(function () {
+  var base = document.querySelector('.about-stage img.about-cutout[data-alts]');
+  if (!base) return;
+  var srcs = [base.getAttribute('src')].concat(base.getAttribute('data-alts').split(','));
+  if (srcs.length < 2) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var layers = [base];
+  srcs.slice(1).forEach(function (src) {
+    var img = base.cloneNode(false);
+    img.removeAttribute('data-alts');
+    img.setAttribute('src', src);
+    img.setAttribute('alt', '');
+    img.setAttribute('aria-hidden', 'true');
+    img.classList.add('about-cutout--alt');
+    base.parentNode.insertBefore(img, base.nextSibling);
+    layers.push(img);
+  });
+  function place() {
+    if (getComputedStyle(base).position === 'absolute') {   // desktop: CSS positions every layer
+      for (var j = 1; j < layers.length; j++) { var t = layers[j].style; t.left = t.top = t.width = t.height = ''; }
+      return;
+    }
+    for (var i = 1; i < layers.length; i++) {
+      var s = layers[i].style;
+      s.left = base.offsetLeft + 'px'; s.top = base.offsetTop + 'px';
+      s.width = base.offsetWidth + 'px'; s.height = base.offsetHeight + 'px';
+    }
+  }
+  if (base.complete) place(); else base.addEventListener('load', place);
+  window.addEventListener('resize', place);
+  if (reduce) return;
+  var cur = 0, timer = null;
+  function next() {
+    // smooth overlapping crossfade: the old photo leaves quickly, the new one
+    // arrives with a short delay (CSS), so the two outlines barely overlap
+    var n = (cur + 1) % layers.length;
+    layers[cur].classList.remove('is-front');
+    layers[n].classList.add('is-front');
+    cur = n;
+  }
+  layers[0].classList.add('is-front');
+  base.parentNode.classList.add('is-rotating');
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { place(); if (!timer) timer = setInterval(next, 4500); }
+    else if (timer) { clearInterval(timer); timer = null; }
+  }).observe(base);
+})();
+
+/* ── About: light up the expertise chips one after another (pauses while the visitor hovers) ── */
+(function () {
+  var list = document.querySelector('.about-v2-specs');
+  if (!list) return;
+  var items = list.querySelectorAll('li');
+  if (items.length < 2) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = -1, timer = null, hovering = false;
+  function step() {
+    if (hovering) return;
+    if (i >= 0) items[i].classList.remove('is-lit');
+    i = (i + 1) % items.length;
+    items[i].classList.add('is-lit');
+  }
+  function start() { if (!timer) { step(); timer = setInterval(step, 1600); } }
+  function stop() { clearInterval(timer); timer = null; if (i >= 0) items[i].classList.remove('is-lit'); }
+  list.addEventListener('mouseenter', function () { hovering = true; if (i >= 0) items[i].classList.remove('is-lit'); });
+  list.addEventListener('mouseleave', function () { hovering = false; });
+  new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(list);
 })();

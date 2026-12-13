@@ -114,3 +114,6 @@ client/public/__manus__/version.json
 
 # Local backups
 _backup-*/
+
+# Client photos downloaded from Basecamp (large, not part of the site)
+site-src/photos/

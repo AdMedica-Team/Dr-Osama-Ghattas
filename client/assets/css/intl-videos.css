@@ -1,0 +1,133 @@
+/* ═══ International videos — live featured player + three live mini cards ═══ */
+html body #intl-videos .dv-stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 26px); align-items: stretch; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; }
+html body #intl-videos .dv-main { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #0c0d0f; box-shadow: 0 0 0 1px rgba(214,182,86,.3), 0 30px 60px -26px rgba(0,0,0,.85); }
+html body #intl-videos .dv-main-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+html body #intl-videos .dv-main-frame iframe, html body #intl-videos .dv-mini iframe, html body #intl-videos .dv-fallback { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+html body #intl-videos .dv-main-frame::after, html body #intl-videos .dv-mini::after { content: ""; position: absolute; inset: 0; z-index: 3; background: transparent; }
+html body #intl-videos .dv-main-info { position: relative; padding: 22px clamp(20px, 2.4vw, 34px) 26px; background: radial-gradient(120% 140% at 100% 0%, rgba(214,182,86,.13), transparent 55%), linear-gradient(180deg, #1b1a17, #121211); }
+html body #intl-videos .dv-main-info::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,182,86,.7) 50%, transparent); }
+html body #intl-videos .dv-main-tag, html body #intl-videos .dv-item-tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold, #d6b656); }
+html body #intl-videos .dv-main-tag { padding: 5px 14px; border: 1px solid rgba(214,182,86,.45); border-radius: 999px; background: rgba(214,182,86,.08); }
+html body #intl-videos .dv-main-title { margin: 14px 0 0; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 500; line-height: 1.85; color: #ece7d8; }
+/* mini live cards */
+html body #intl-videos .dv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+html body #intl-videos .dv-item { flex: 1 1 0; display: flex; align-items: center; gap: 14px; padding: 12px; cursor: pointer; border-radius: 18px; border: 1px solid rgba(214,182,86,.22); background: linear-gradient(160deg, rgba(40,41,46,.85), rgba(16,17,19,.92)); transition: border-color .3s, transform .3s; }
+html body #intl-videos .dv-item:hover { border-color: rgba(214,182,86,.7); }
+html body #intl-videos .dv-mini { position: relative; flex: none; height: clamp(96px, 11vw, 124px); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(214,182,86,.3); }
+html body #intl-videos .dv-item--v .dv-mini { aspect-ratio: 9 / 16; }
+html body #intl-videos .dv-item-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+html body #intl-videos .dv-item-title { font-size: .88rem; font-weight: 500; line-height: 1.65; color: #e9e6dc; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+html body #intl-videos .dv-sound { position: absolute; z-index: 4; bottom: 14px; inset-inline-end: 14px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(214,182,86,.6); background: rgba(10,10,12,.6); color: var(--gold, #d6b656); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .25s, color .25s; }
+html body #intl-videos .dv-sound:hover { background: var(--gold, #d6b656); color: #111; }
+/* opened from disk */
+html body #intl-videos .dv-stage--file .dv-main-frame::after, html body #intl-videos .dv-stage--file .dv-mini::after, html body #intl-videos .dv-stage--file .dv-sound { display: none; }
+html body #intl-videos .dv-fallback { display: block; overflow: hidden; z-index: 5; }
+html body #intl-videos .dv-fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+html body #intl-videos .dv-fallback-play { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border-radius: 50%; color: var(--gold, #d6b656); background: rgba(10,10,12,.55); border: 2px solid var(--gold, #d6b656); }
+html body #intl-videos .dv-main-frame .dv-fallback-play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+html body #intl-videos .dv-fallback-play svg { width: 55%; height: 55%; margin-inline-start: 2px; }
+@media (max-width: 900px) { html body #intl-videos .dv-stage { grid-template-columns: 1fr; } html body #intl-videos .dv-item { flex: none; } }
+
+/* ═══ 3D frames (in place) ═══ */
+html body #intl-videos .dv-stage { perspective: 1400px; }
+html body #intl-videos .dv-main, html body #intl-videos .dv-item {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; will-change: transform;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .3s; position: relative;
+}
+html body #intl-videos .dv-main {
+  box-shadow: 0 0 0 1px rgba(214,182,86,.4), 0 2px 0 rgba(214,182,86,.25), 0 18px 0 -8px rgba(0,0,0,.55), 0 40px 70px -24px rgba(0,0,0,.9), 0 0 60px -20px rgba(214,182,86,.25);
+}
+html body #intl-videos .dv-item { box-shadow: 0 1px 0 rgba(214,182,86,.2), 0 14px 26px -12px rgba(0,0,0,.8); }
+html body #intl-videos .dv-item .dv-mini { transform: translateZ(26px); box-shadow: 0 0 0 1px rgba(214,182,86,.4), 0 12px 22px -6px rgba(0,0,0,.8); }
+html body #intl-videos .dv-item .dv-item-txt { transform: translateZ(14px); }
+html body #intl-videos .dv-main-frame { transform: translateZ(0); }
+html body #intl-videos .dv-3d::after {      /* moving glare that follows the pointer */
+  content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,236,170,.16), transparent 55%);
+}
+html body #intl-videos .dv-3d:hover::after { opacity: 1; }
+html body #intl-videos .dv-item:hover { box-shadow: 0 1px 0 rgba(214,182,86,.4), 0 24px 36px -14px rgba(0,0,0,.9), 0 0 30px -10px rgba(214,182,86,.35); }
+@media (prefers-reduced-motion: reduce) { html body #intl-videos .dv-main, html body #intl-videos .dv-item { transform: none !important; } }
+
+/* light overlay on every video */
+html body #intl-videos .dv-main-frame::after, html body #intl-videos .dv-mini::after {
+  background: linear-gradient(180deg, rgba(10,10,12,.28) 0%, rgba(10,10,12,.04) 38%, rgba(10,10,12,.04) 62%, rgba(10,10,12,.38) 100%),
+              linear-gradient(135deg, rgba(214,182,86,.07), transparent 45%);
+  box-shadow: inset 0 0 0 1px rgba(214,182,86,.14);
+}
+
+/* ═══ animated background ═══ */
+html body #intl-videos.dv-section { position: relative; overflow: hidden; isolation: isolate; }
+html body #intl-videos.dv-section > * { position: relative; z-index: 2; }
+html body #intl-videos.dv-section::before {      /* drifting gold glows */
+  content: ""; position: absolute; inset: -20%; z-index: 0; pointer-events: none; will-change: transform;
+  background:
+    radial-gradient(38% 32% at 18% 28%, rgba(214,182,86,.26), transparent 70%),
+    radial-gradient(34% 30% at 82% 72%, rgba(190,140,50,.22), transparent 70%),
+    radial-gradient(28% 26% at 60% 12%, rgba(255,226,150,.12), transparent 70%);
+  animation: dvDrift 22s ease-in-out infinite alternate;
+}
+html body #intl-videos.dv-section::after {       /* slow light sweep + faint moving dot grid */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(255,236,170,.07) 50%, transparent 65%),
+    radial-gradient(rgba(214,182,86,.16) 1px, transparent 1.4px) 0 0 / 34px 34px;
+  background-size: 250% 100%, 34px 34px;
+  animation: dvSweep 14s linear infinite, dvDots 40s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
+}
+@keyframes dvDrift { 0% { transform: translate3d(-4%, -3%, 0) scale(1); } 50% { transform: translate3d(5%, 4%, 0) scale(1.12); } 100% { transform: translate3d(-2%, 6%, 0) scale(1.05); } }
+@keyframes dvSweep { 0% { background-position: 130% 0, 0 0; } 100% { background-position: -130% 0, 0 0; } }
+@keyframes dvDots { 0% { background-position: 130% 0, 0 0; } 100% { background-position: 130% 0, 34px 34px; } }
+@media (prefers-reduced-motion: reduce) { html body #intl-videos.dv-section::before, html body #intl-videos.dv-section::after { animation: none; } }
+
+/* ═══ photo wall behind the section (the doctor's own trip photos, drifting slowly) ═══ */
+html body #intl-videos .dv-bg { position: absolute !important; inset: 0; z-index: 0 !important; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.55) 0%, #000 70%); mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.55) 0%, #000 70%); }
+html body #intl-videos .dv-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,12,.86), rgba(14,13,12,.72) 50%, rgba(14,13,12,.88)), radial-gradient(60% 50% at 50% 45%, rgba(14,13,12,.5), transparent 80%); }
+html body #intl-videos .dv-bg-row { flex: 1 1 0; min-height: 0; overflow: hidden; }
+html body #intl-videos .dv-bg-track { display: flex; gap: 14px; height: 100%; width: max-content; animation: dvWall 70s linear infinite; will-change: transform; }
+html body #intl-videos .dv-bg-row:nth-child(2) .dv-bg-track { animation-duration: 90s; animation-direction: reverse; }
+html body #intl-videos .dv-bg-row:nth-child(3) .dv-bg-track { animation-duration: 80s; }
+html body #intl-videos .dv-bg-track img { flex: none; height: 100%; width: auto; max-width: none; object-fit: contain; border-radius: 14px; filter: saturate(.85) brightness(.9); box-shadow: 0 0 0 1px rgba(214,182,86,.15); }
+@keyframes dvWall { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+html[dir="rtl"] body #intl-videos .dv-bg-track { animation-name: dvWallRtl; }
+@keyframes dvWallRtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { html body #intl-videos .dv-bg-track { animation: none; } }
+
+/* ═══ background options (switch with ?bg=map | photo | wall) ═══ */
+html body #intl-videos .dv-map, html body #intl-videos .dv-kenburns, html body #intl-videos .dv-bg { display: none; }
+html body #intl-videos[data-bg="map"] .dv-map, html body #intl-videos[data-bg="photo"] .dv-kenburns, html body #intl-videos[data-bg="wall"] .dv-bg { display: block; }
+html body #intl-videos[data-bg="wall"] .dv-bg { display: flex; }
+html body #intl-videos[data-bg="map"]::before { opacity: .6; }
+/* 1 — dotted world map with routes from Egypt */
+html body #intl-videos .dv-map { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, rgba(0,0,0,.45) 100%); mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, rgba(0,0,0,.45) 100%); }
+html body #intl-videos .dv-map-dots, html body #intl-videos .dv-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+html body #intl-videos .dv-map-dots { opacity: .34; animation: dvMapBreath 9s ease-in-out infinite alternate; }
+html body #intl-videos .dv-map-svg { overflow: visible; }
+html body #intl-videos .dv-arc { fill: none; stroke: url(#none); stroke: rgba(240,205,110,.85); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 6 9; animation: dvFlow 3.2s linear infinite; animation-delay: var(--d); opacity: .8; }
+html body #intl-videos .dv-pin .c { fill: #f1d27a; }
+html body #intl-videos .dv-pin .r { fill: none; stroke: #f1d27a; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: dvPing 2.8s ease-out infinite; animation-delay: var(--d); }
+html body #intl-videos .dv-pin--home .c { fill: #fff3c4; }
+html body #intl-videos .dv-pin--home .r { stroke: #fff3c4; stroke-width: 1.6; }
+@keyframes dvFlow { to { stroke-dashoffset: -30; } }
+@keyframes dvPing { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes dvMapBreath { from { opacity: .26; } to { opacity: .42; } }
+html body #intl-videos[data-bg="map"]::after { opacity: .4; }
+/* 2 — single photo, slow cinematic zoom, cross-fading */
+html body #intl-videos .dv-kenburns { position: absolute !important; inset: 0; z-index: 0 !important; overflow: hidden; pointer-events: none; background: #0e0d0c; }
+html body #intl-videos .dv-kb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: brightness(.38) saturate(.85) blur(1.5px); animation: dvKb 60s linear infinite; animation-delay: calc(var(--i) * 12s); transform-origin: 60% 40%; }
+html body #intl-videos .dv-kenburns::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 65% at 50% 45%, rgba(14,13,12,.15), rgba(14,13,12,.85) 100%), linear-gradient(180deg, rgba(14,13,12,.55), rgba(14,13,12,.2) 40%, rgba(14,13,12,.7)); }
+@keyframes dvKb { 0% { opacity: 0; transform: scale(1.04); } 3% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; transform: scale(1.22) translate(-2%, -1%); } }
+@media (prefers-reduced-motion: reduce) { html body #intl-videos .dv-arc, html body #intl-videos .dv-pin .r, html body #intl-videos .dv-kb, html body #intl-videos .dv-map-dots { animation: none; } html body #intl-videos .dv-kb:first-child { opacity: 1; } }
+
+/* map centred on the section (Egypt hub in the middle), larger so it reads around the cards */
+html body #intl-videos .dv-map-dots, html body #intl-videos .dv-map-svg { transform: translate(4.1%, -6.5%) scale(1.22); transform-origin: 46% 56%; }
+html body #intl-videos .dv-map-dots { opacity: .4; }
+@keyframes dvMapBreath { from { opacity: .3; } to { opacity: .5; } }
+html body #intl-videos .dv-map-dots, html body #intl-videos .dv-map-svg { transform: translate(4.1%, 0) scale(1.3); transform-origin: 46% 50%; }
+
+/* smaller video stage */
+@media (min-width: 901px) { html body #intl-videos .dv-stage { max-width: 960px; } }
+@media (min-width: 901px) { html body #intl-videos .dv-stage { max-width: 1020px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
